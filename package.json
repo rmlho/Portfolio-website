@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.4"
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.4",
+    "tailwindcss": "^4.3.5"
   }
 }
