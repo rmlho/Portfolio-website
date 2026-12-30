@@ -12,6 +12,7 @@ const {
   title = "rmlho",
   description = "Portfolio of João Gabriel Ramalho — backend systems, APIs, mobile apps and open source.",
 } = Astro.props;
+const showBackToTop = Astro.url.pathname.replace(/\/$/, "") !== "/projects";
 ---
 
 <!doctype html>
@@ -42,7 +43,7 @@ const {
       <main class="flex-1">
         <slot />
       </main>
-      <Footer />
+      <Footer showBackToTop={showBackToTop} />
     </div>
   </body>
 </html>

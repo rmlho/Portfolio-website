@@ -1,13 +1,24 @@
 ---
+interface Props {
+  showBackToTop?: boolean;
+}
+
+const { showBackToTop = true } = Astro.props;
 ---
 
 <footer
   class="mt-[57px] flex shrink-0 items-center justify-between pl-0 pr-0 text-[10px] leading-none text-[var(--footer-text)] min-[760px]:pl-[21px] min-[760px]:pr-[22px]"
 >
   <a href="/support" class="transition-opacity hover:opacity-70">Support</a>
-  <button type="button" id="back-to-top" class="cursor-pointer transition-opacity hover:opacity-70">
-    Top ↑
-  </button>
+  {showBackToTop && (
+    <button
+      type="button"
+      id="back-to-top"
+      class="cursor-pointer transition-opacity hover:opacity-70"
+    >
+      Top ↑
+    </button>
+  )}
 </footer>
 
 <script>

@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { socialLinks } from "../data/site";
+
+const pixKey = "93ef250b-031f-4253-a2e7-b46072f2605f";
+const github = socialLinks.find((social) => social.label === "Github");
+
+if (!github) {
+  throw new Error("GitHub profile link is missing from site data.");
+}
+---
+
+<BaseLayout title="Support — rmlho">
+  <section class="support-page" aria-labelledby="support-title">
+    <h1 id="support-title" class="font-pixel">Support</h1>
+    <p class="support-intro">
+      If any project, script, or post helped you out, you can support my work
+      here — whether with a coffee or just a star on GitHub.
+    </p>
+
+    <fieldset class="support-box">
+      <legend>tip / sponsor</legend>
+      <div class="support-options">
+        <div class="support-row">
+          <span class="support-label">[pix]</span>
+          <code class="support-value">{pixKey}</code>
+          <button
+            class="support-action"
+            type="button"
+            data-copy-pix={pixKey}
+            aria-label="Copy Pix key"
+          >[ copy ]</button>
+        </div>
+        <div
+          class="support-row"
+          role="group"
+          aria-label="Ko-fi, not configured yet"
+        >
+          <span class="support-label">[ko-fi]</span>
+          <span class="support-value"></span>
+          <span></span>
+        </div>
+        <div class="support-row">
+          <span class="support-label">[github]</span>
+          <a
+            class="support-value support-link"
+            href={github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >github.com/rmlho</a>
+          <a
+            class="support-action"
+            href={github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub profile"
+          >[ → ]</a>
+        </div>
+      </div>
+    </fieldset>
+    <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+
+    <fieldset class="support-box free-ways">
+      <legend>free ways to help</legend>
+      <ul>
+        <li>* star a repo on <a href={github.href} target="_blank" rel="noopener noreferrer">github</a></li>
+        <li>* share a project or blog post</li>
+        <li>* open an issue / pull request</li>
+      </ul>
+    </fieldset>
+  </section>
+</BaseLayout>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-pix]");
+  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  copyButton?.addEventListener("click", async () => {
+    const pixKey = copyButton.dataset.copyPix;
+
+    if (!pixKey || !navigator.clipboard?.writeText) {
+      if (copyStatus) {
+        copyStatus.textContent =
+          "Clipboard unavailable. Select and copy the Pix key manually.";
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(pixKey);
+      if (copyStatus) copyStatus.textContent = "Pix key copied.";
+    } catch {
+      if (copyStatus) {
+        copyStatus.textContent =
+          "Could not copy the Pix key. Select and copy it manually.";
+      }
+    }
+  });
+</script>
+
+<style>
+  .support-page {
+    margin-top: 40px;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .support-intro {
+    max-width: 620px;
+    margin: 0 0 21px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .support-box {
+    width: min(100%, 352px);
+    margin: 0;
+    padding: 9px 12px 11px;
+    border: 1px solid var(--text-muted);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .support-box legend {
+    padding-inline: 5px;
+    color: var(--text-secondary);
+  }
+
+  .support-options {
+    display: grid;
+    gap: 1px;
+  }
+
+  .support-row {
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    min-height: 14px;
+  }
+
+  .support-value {
+    min-width: 0;
+  }
+
+  .support-value code,
+  code.support-value {
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .support-action {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .support-action:hover,
+  .support-link:hover,
+  .free-ways a:hover {
+    color: var(--link);
+  }
+
+  .support-link,
+  .free-ways a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .copy-status {
+    min-height: 14px;
+    margin: 4px 0 12px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .free-ways {
+    margin-top: 2px;
+  }
+
+  .free-ways ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 420px) {
+    .support-row {
+      grid-template-columns: 45px minmax(0, 1fr) auto;
+      gap: 3px;
+    }
+  }
+</style>

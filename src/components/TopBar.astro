@@ -2,6 +2,9 @@
 const isHomePage = Astro.url.pathname === "/";
 const isBlogPage =
   Astro.url.pathname === "/blog" || Astro.url.pathname.startsWith("/blog/");
+const isProjectsPage =
+  Astro.url.pathname === "/projects" ||
+  Astro.url.pathname.startsWith("/projects/");
 ---
 
 <header
@@ -22,7 +25,13 @@ const isBlogPage =
 
     <nav class="flex items-center" aria-label="Primary">
       <div class="nav-links">
-        <a href="/projects" class="nav-link">
+        <a
+          href="/projects"
+          class:list={["nav-link", { "nav-link--active": isProjectsPage }]}
+          aria-current={isProjectsPage ? "page" : undefined}
+          aria-keyshortcuts="P"
+          title="Projects (P)"
+        >
           <span class="text-[var(--bracket)]">[p]</span>
           <span class="nav-label">Projects</span>
         </a>
@@ -271,7 +280,7 @@ const isBlogPage =
     const key = event.key.toLowerCase();
 
     if (
-      (key !== "h" && key !== "b") ||
+      (key !== "h" && key !== "b" && key !== "p") ||
       event.ctrlKey ||
       event.altKey ||
       event.metaKey ||
@@ -282,7 +291,9 @@ const isBlogPage =
       return;
     }
 
-    window.location.assign(key === "h" ? "/" : "/blog");
+    const destination =
+      key === "h" ? "/" : key === "b" ? "/blog" : "/projects";
+    window.location.assign(destination);
   });
 
   toggle?.addEventListener("click", () => {

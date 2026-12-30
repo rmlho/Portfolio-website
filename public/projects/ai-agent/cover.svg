@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202729"/>
+      <stop offset="1" stop-color="#151b1d"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffbf59"/>
+      <stop offset="1" stop-color="#f48a3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" rx="26" fill="url(#background)"/>
+
+  <rect x="38" y="38" width="692" height="599" rx="22" fill="#252e30" stroke="#394547" stroke-width="2"/>
+  <path d="M75 143 270 57M90 341 402 105M85 555l490-344M314 620l380-269M52 475l568 117M49 246l645 106M165 623 431 50M508 624 657 77" stroke="#465456" stroke-width="15" stroke-linecap="round" opacity=".58"/>
+  <path d="m67 422 552-353M145 614 679 241M57 190l640 110M70 519l592 97" stroke="#657173" stroke-width="4" stroke-linecap="round" opacity=".62"/>
+  <path d="M102 95h208M445 570h208M78 305h120M506 119h148" stroke="#889391" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <circle cx="158" cy="210" r="13" fill="#9ab4a0"/>
+  <circle cx="565" cy="422" r="11" fill="#9ab4a0"/>
+  <circle cx="475" cy="176" r="10" fill="#9ab4a0"/>
+  <circle cx="243" cy="508" r="12" fill="#9ab4a0"/>
+
+  <circle cx="356" cy="314" r="67" fill="#f3a342" opacity=".16"/>
+  <path d="M356 212c-44 0-80 36-80 80 0 60 80 145 80 145s80-85 80-145c0-44-36-80-80-80Z" fill="url(#pin)"/>
+  <circle cx="356" cy="292" r="27" fill="#202729"/>
+  <circle cx="356" cy="292" r="10" fill="#ffbf59"/>
+  <rect x="82" y="70" width="206" height="46" rx="23" fill="#182022" stroke="#465456"/>
+  <circle cx="108" cy="93" r="7" fill="#8bc7ae"/>
+  <text x="128" y="100" fill="#dbe4df" font-family="Arial, sans-serif" font-size="16" letter-spacing="1.2">OPENSTREETMAP</text>
+
+  <rect x="766" y="71" width="394" height="533" rx="22" fill="#252e30" stroke="#394547" stroke-width="2"/>
+  <text x="808" y="126" fill="#9baaa6" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">GROQ AI · PROSPECTING</text>
+  <text x="808" y="180" fill="#f0f3ef" font-family="Arial, sans-serif" font-size="28" font-weight="700">Local businesses</text>
+  <text x="808" y="216" fill="#f0f3ef" font-family="Arial, sans-serif" font-size="28" font-weight="700">without a website</text>
+
+  <rect x="808" y="251" width="310" height="58" rx="12" fill="#1b2325"/>
+  <circle cx="838" cy="280" r="10" fill="#f5a344"/>
+  <text x="863" y="286" fill="#e1e8e4" font-family="Arial, sans-serif" font-size="17">Website opportunity found</text>
+
+  <text x="808" y="357" fill="#f5a344" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.6">SUGGESTED APPROACH</text>
+  <rect x="808" y="382" width="296" height="10" rx="5" fill="#66736f"/>
+  <rect x="808" y="382" width="245" height="10" rx="5" fill="#89b8a0"/>
+  <rect x="808" y="411" width="270" height="10" rx="5" fill="#66736f"/>
+  <rect x="808" y="440" width="288" height="10" rx="5" fill="#66736f"/>
+  <rect x="808" y="469" width="220" height="10" rx="5" fill="#66736f"/>
+  <rect x="808" y="524" width="167" height="42" rx="21" fill="#f2a344"/>
+  <text x="842" y="550" fill="#202729" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">GENERATE REPORT</text>
+</svg>

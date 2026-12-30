@@ -1,0 +1,153 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} — Projects — rmlho`}>
+  <article class="project-detail">
+    <header class="project-header">
+      <h1>{project.data.title}</h1>
+      <p class="project-meta">{project.data.technologies.join(" · ")}</p>
+      <p class="project-description">{project.data.description}</p>
+      {project.data.repository && (
+        <a
+          class="repository-link"
+          href={project.data.repository}
+          target="_blank"
+          rel="noopener noreferrer"
+        >View repository ↗</a>
+      )}
+    </header>
+
+    <div class="project-readme">
+      <Content />
+    </div>
+
+    <a class="all-projects" href="/projects">← All Projects</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-detail {
+    margin-top: 20px;
+  }
+
+  .project-header h1 {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .project-meta {
+    margin: 3px 0 0;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .project-description {
+    margin: 17px 0 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .repository-link,
+  .all-projects {
+    display: inline-block;
+    color: var(--link);
+    font-size: 10px;
+    text-decoration: none;
+  }
+
+  .repository-link {
+    margin-top: 10px;
+  }
+
+  .repository-link:hover,
+  .all-projects:hover {
+    text-decoration: underline;
+  }
+
+  .project-readme {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .project-readme :global(h2) {
+    margin: 28px 0 10px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .project-readme :global(p) {
+    margin: 12px 0;
+  }
+
+  .project-readme :global(ul) {
+    padding-left: 20px;
+  }
+
+  .project-readme :global(li + li) {
+    margin-top: 4px;
+  }
+
+  .project-readme :global(a) {
+    color: var(--link);
+  }
+
+  .project-readme :global(code) {
+    color: var(--accent-orange);
+    overflow-wrap: anywhere;
+  }
+
+  .project-readme :global(pre) {
+    overflow-x: auto;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+
+  .project-readme :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .project-readme :global(th),
+  .project-readme :global(td) {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .project-readme :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px 0;
+  }
+
+  .all-projects {
+    margin-top: 36px;
+  }
+</style>
