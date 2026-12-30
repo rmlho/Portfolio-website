@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Fontes do site */
+
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/dejavu-mono/400.css";
+
