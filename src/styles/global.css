@@ -6,3 +6,54 @@
 @import "@fontsource/pixelify-sans/400.css";
 @import "@fontsource/dejavu-mono/400.css";
 
+/* Theme Dark */
+
+:root {
+  --bg: #1e2326;
+  --bg-card: #272e33;
+  --bg-hover: #2e383c;
+  --border: #414b50;
+  --border-active: #546166;
+
+  --text: #d3c6aa;
+  --text-secondary: #9da9a0;
+  --text-muted: #7a8478;
+
+  --accent-green: #a7c080;
+  --accent-aqua: #83c092;
+  --accent-yellow: #dbbc7f;
+  --accent-orange: #e69875;
+  --accent-red: #e67e80;
+  --accent-blue: #7fbbb3;
+  --accent-purple: #d699b6;
+}
+
+/* Theme Light */
+
+[data-theme="light"] {
+  --bg: #fdf6e3;
+  --bg-card: #f4f0d9;
+  --bg-hover: #efebd4;
+  --border: #e0dcc7;
+  --border-active: #bdc3af;
+
+  --text: #5c6a72;
+  --text-secondary: #829181;
+  --text-muted: #939f91;
+}
+
+/* Apply the variables */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.font-pixel {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+.ascii-mug {
+  font-family: "DejaVu Sans Mono", monospace;
+}
