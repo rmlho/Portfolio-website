@@ -27,6 +27,35 @@ import { withBase } from "../utils/site-url";
       ))}
     </div>
 
+    <section class="side-contact" aria-label="Contact links">
+      <div class="side-links">
+        <div class="email-contact">
+          <a class="side-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button
+            class="copy-email"
+            type="button"
+            data-copy-email={profile.email}
+            aria-label="Copy email address"
+            title="Copy email address"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="5" y="2" width="9" height="10" rx="1" />
+              <path d="M11 12v2H3V5h2" />
+            </svg>
+          </button>
+          <span
+            class="copy-email-status"
+            data-copy-email-status
+            role="status"
+            aria-live="polite"
+          ></span>
+        </div>
+        {socialLinks.map((social) => (
+          <a href={social.href} target="_blank" rel="noreferrer">{social.label}</a>
+        ))}
+      </div>
+    </section>
+
     <section class="skills" aria-labelledby="skills-title">
       <h2 id="skills-title" class="section-heading">
         <span>Skills &amp; Technologies</span>
@@ -67,19 +96,6 @@ import { withBase } from "../utils/site-url";
       <ContributionList limit={3} />
     </section>
 
-    <section class="side-contact" aria-label="Contact links">
-      <h2 class="side-heading">
-        <span>Contact</span>
-        <Arrow class="side-arrow" width="8.8" height="8.2" />
-      </h2>
-      <div class="side-links">
-        <a class="side-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        {socialLinks.map((social) => (
-          <a href={social.href} target="_blank" rel="noreferrer">{social.label}</a>
-        ))}
-      </div>
-    </section>
-
     <section class="photos" aria-label="Photos">
       <h2 class="side-heading">
         <a class="photos-heading-link" href={withBase("/photos")}>
@@ -109,6 +125,36 @@ import { withBase } from "../utils/site-url";
   </div>
 </BaseLayout>
 
+<script>
+  const copyEmailButton =
+    document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const copyEmailStatus = document.querySelector<HTMLElement>(
+    "[data-copy-email-status]",
+  );
+
+  copyEmailButton?.addEventListener("click", async () => {
+    const email = copyEmailButton.dataset.copyEmail;
+
+    if (!email || !navigator.clipboard?.writeText) {
+      if (copyEmailStatus) {
+        copyEmailStatus.textContent =
+          "Clipboard unavailable. Select and copy the email manually.";
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyEmailStatus) copyEmailStatus.textContent = "Email copied.";
+    } catch {
+      if (copyEmailStatus) {
+        copyEmailStatus.textContent =
+          "Could not copy the email. Select and copy it manually.";
+      }
+    }
+  });
+</script>
+
 <style>
   .home-layout {
     position: relative;
@@ -123,7 +169,7 @@ import { withBase } from "../utils/site-url";
     width: 480px;
     box-sizing: border-box;
     font-family: "Pixelify Sans", sans-serif;
-    font-size: 32px;
+    font-size: 33px;
     font-weight: 400;
     line-height: 38px;
     color: var(--text);
@@ -134,8 +180,8 @@ import { withBase } from "../utils/site-url";
     padding-left: 21px;
     width: 480px;
     box-sizing: border-box;
-    font-size: 11px;
-    line-height: 15px;
+    font-size: 12px;
+    line-height: 16px;
     color: var(--text-secondary);
   }
 
@@ -160,7 +206,7 @@ import { withBase } from "../utils/site-url";
     margin: 0;
     padding: 0 0 6px 21px;
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 20px;
     color: var(--text);
@@ -188,7 +234,7 @@ import { withBase } from "../utils/site-url";
 
   .skill-label {
     margin: 0 0 4.5px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 20px;
     color: var(--text-secondary);
@@ -270,19 +316,18 @@ import { withBase } from "../utils/site-url";
 
   /* ---------- Sidebar blocks ---------- */
 
-  .side-contact,
+  .side-contact {
+    width: 680px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+  }
+
   .photos {
     position: absolute;
+    top: 185px;
     left: 525px;
     width: 150px;
-  }
-
-  .side-contact {
-    top: 177px;
-  }
-
-  .photos {
-    top: 298px;
   }
 
   .side-heading {
@@ -292,7 +337,7 @@ import { withBase } from "../utils/site-url";
     margin: 0;
     padding: 0 0 0 2px;
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 18px;
     color: var(--text);
@@ -322,12 +367,12 @@ import { withBase } from "../utils/site-url";
 
   .side-links {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 9px;
-    padding-left: 2px;
-    font-size: 10px;
-    line-height: 15px;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    row-gap: 8px;
+    padding-left: 21px;
+    font-size: 14px;
+    line-height: 22px;
   }
 
   .side-links a {
@@ -336,6 +381,57 @@ import { withBase } from "../utils/site-url";
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.15s ease;
+  }
+
+  .email-contact {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-email {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .copy-email svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.2;
+  }
+
+  .copy-email:hover {
+    color: var(--link);
+  }
+
+  .copy-email-status {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    z-index: 1;
+    width: max-content;
+    max-width: min(340px, calc(100vw - 40px));
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .copy-email-status:empty {
+    display: none;
   }
 
   .side-links a.side-email {
@@ -395,7 +491,7 @@ import { withBase } from "../utils/site-url";
       grid-row: 1;
       width: auto;
       padding-left: 0;
-      font-size: 28px;
+      font-size: 29px;
       line-height: 34px;
     }
 
@@ -417,6 +513,9 @@ import { withBase } from "../utils/site-url";
     }
 
     .skills {
+      grid-row: 4;
+      grid-row: 2;
+      grid-row: 5;
       margin-top: 34px;
     }
 
@@ -434,6 +533,7 @@ import { withBase } from "../utils/site-url";
     }
 
     .opensource {
+      grid-row: 3;
       margin-top: 34px;
     }
 
@@ -441,26 +541,29 @@ import { withBase } from "../utils/site-url";
       padding-left: 2px;
     }
 
-    .side-contact,
     .photos {
       position: static;
       left: auto;
       top: auto;
       width: 100%;
+      margin-top: 20px;
+      grid-row: 6;
     }
 
     .side-contact {
-      margin-top: 36px;
-    }
-
-    .photos {
-      margin-top: 36px;
+      grid-row: 3;
+      width: 100%;
+      margin-top: 10px;
     }
 
     .side-links {
-      font-size: 11px;
-      line-height: 16px;
-      gap: 5px;
+      font-size: 15px;
+      line-height: 22px;
+    }
+
+    .side-links a {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .photo-grid {
@@ -475,6 +578,7 @@ import { withBase } from "../utils/site-url";
     }
 
     .contact-slot {
+      grid-row: 7;
       margin-top: 36px;
     }
   }

@@ -14,7 +14,7 @@ const { limit } = Astro.props;
   data-limit={limit ?? "all"}
   aria-live="polite"
 >
-  <li class="opensource-state">Loading public projects...</li>
+  <li class="opensource-state">Loading recent third-party contributions...</li>
 </ul>
 
 <style>
@@ -25,23 +25,31 @@ const { limit } = Astro.props;
   }
 
   :global(.opensource-item) {
+    display: flex;
+    align-items: center;
     height: 28px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   :global(.opensource-state) {
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   :global(.opensource-link) {
     display: inline-flex;
+    flex: 1;
     align-items: center;
     gap: 11px;
     height: 28px;
     color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.15s ease;
+  }
+
+  :global(.opensource-commit-count) {
+    flex: none;
+    color: var(--text-muted);
   }
 
   :global(.chevron) {
@@ -70,13 +78,25 @@ const { limit } = Astro.props;
     "IssuesEvent",
     "IssueCommentEvent",
   ]);
+  const ninetyDaysAgo = Date.now() - 90 * 24 * 60 * 60 * 1000;
 
-  const getRepositoryName = (event: unknown): string | undefined => {
+  const getContribution = (
+    event: unknown,
+    username: string,
+  ): { repository: string; commits: number } | undefined => {
     if (typeof event !== "object" || event === null) return;
-    const eventData = event as { type?: unknown; repo?: unknown };
+    const eventData = event as {
+      type?: unknown;
+      repo?: unknown;
+      created_at?: unknown;
+      payload?: unknown;
+    };
     if (typeof eventData.type !== "string" || !contributionTypes.has(eventData.type)) {
       return;
     }
+    if (typeof eventData.created_at !== "string") return;
+    const createdAt = Date.parse(eventData.created_at);
+    if (!Number.isFinite(createdAt) || createdAt < ninetyDaysAgo) return;
     if (typeof eventData.repo !== "object" || eventData.repo === null) return;
 
     const repository = eventData.repo as { name?: unknown };
@@ -87,7 +107,27 @@ const { limit } = Astro.props;
       return;
     }
 
-    return repository.name;
+    const owner = repository.name.split("/", 1)[0];
+    if (owner.toLowerCase() === username.toLowerCase()) return;
+
+    let commits = 0;
+    if (
+      eventData.type === "PushEvent" &&
+      typeof eventData.payload === "object" &&
+      eventData.payload !== null
+    ) {
+      const distinctSize = (eventData.payload as { distinct_size?: unknown })
+        .distinct_size;
+      if (
+        typeof distinctSize === "number" &&
+        Number.isInteger(distinctSize) &&
+        distinctSize > 0
+      ) {
+        commits = distinctSize;
+      }
+    }
+
+    return { repository: repository.name, commits };
   };
 
   const showStatus = (list: HTMLUListElement, message: string) => {
@@ -119,16 +159,23 @@ const { limit } = Astro.props;
         throw new Error("GitHub API returned an unexpected response.");
       }
 
-      const repositories = [
-        ...new Set(
-          events
-            .map(getRepositoryName)
-            .filter((name): name is string => Boolean(name)),
-        ),
-      ];
+      const repositoryCommitCounts = new Map<string, number>();
+      for (const event of events) {
+        const contribution = getContribution(event, username);
+        if (!contribution) continue;
+        const { repository, commits } = contribution;
+        repositoryCommitCounts.set(
+          repository,
+          (repositoryCommitCounts.get(repository) ?? 0) + commits,
+        );
+      }
+      const repositories = [...repositoryCommitCounts.keys()];
 
       if (repositories.length === 0) {
-        showStatus(list, "No public contributions yet.");
+        showStatus(
+          list,
+          "No recent contributions to third-party projects in the last 90 days.",
+        );
         return;
       }
 
@@ -140,6 +187,7 @@ const { limit } = Astro.props;
 
       list.replaceChildren();
       for (const repository of visibleRepositories) {
+        const commitCount = repositoryCommitCounts.get(repository) ?? 0;
         const item = document.createElement("li");
         item.className = "opensource-item";
 
@@ -168,7 +216,17 @@ const { limit } = Astro.props;
         const label = document.createElement("span");
         label.textContent = repository;
         link.append(chevron, label);
+
+        const count = document.createElement("span");
+        count.className = "opensource-commit-count";
+        count.textContent = `${commitCount} ${commitCount === 1 ? "commit" : "commits"}`;
+        count.setAttribute(
+          "aria-label",
+          `${commitCount} ${commitCount === 1 ? "commit" : "commits"}`,
+        );
+
         item.append(link);
+        item.append(count);
         list.append(item);
       }
     } catch (error) {

@@ -58,6 +58,7 @@ export const skillGroups: SkillGroup[] = [
     icons: [
       { name: "AWS", src: "/icons/aws.svg" },
       { name: "Docker", src: "/icons/docker.svg" },
+      { name: "Linux", src: "/icons/linux.svg" },
       { name: "Git", src: "/icons/git.svg" },
       { name: "Shell", src: "/icons/shell.svg" },
       { name: "Nginx", src: "/icons/nginx.svg" },

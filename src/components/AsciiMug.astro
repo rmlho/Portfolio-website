@@ -217,23 +217,7 @@ import mugArt from "../assets/mug.txt?raw";
       }
     };
 
-    resize();
-    artwork.classList.add("ascii-mug--animated");
-
-    artwork.addEventListener("pointermove", (event) => {
-      const bounds = artwork.getBoundingClientRect();
-      pointer.x = event.clientX - bounds.left;
-      pointer.y = event.clientY - bounds.top;
-      pointer.active = true;
-      startAnimation();
-    });
-
-    artwork.addEventListener("pointerleave", () => {
-      pointer.active = false;
-      startAnimation();
-    });
-
-    artwork.addEventListener("click", () => {
+    const scatterGlyphs = () => {
       pointer.active = false;
       const centerX = canvasWidth / 2;
       const centerY = canvasHeight / 2;
@@ -253,11 +237,33 @@ import mugArt from "../assets/mug.txt?raw";
       }
 
       startAnimation();
+    };
+
+    resize();
+    artwork.classList.add("ascii-mug--animated");
+
+    artwork.addEventListener("pointermove", (event) => {
+      const bounds = artwork.getBoundingClientRect();
+      pointer.x = event.clientX - bounds.left;
+      pointer.y = event.clientY - bounds.top;
+      pointer.active = true;
+      startAnimation();
     });
+
+    artwork.addEventListener("pointerleave", () => {
+      pointer.active = false;
+      startAnimation();
+    });
+
+    artwork.addEventListener("click", scatterGlyphs);
 
     new ResizeObserver(resize).observe(artwork);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !artwork.dataset.hasPlayedIntro) {
+        artwork.dataset.hasPlayedIntro = "true";
+        scatterGlyphs();
+      }
       if (!visible && animationFrame) {
         cancelAnimationFrame(animationFrame);
         animationFrame = 0;
@@ -266,6 +272,9 @@ import mugArt from "../assets/mug.txt?raw";
       }
     }).observe(artwork);
 
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) scatterGlyphs();
+    });
     document.addEventListener("visibilitychange", startAnimation);
     new MutationObserver(resize).observe(document.documentElement, {
       attributes: true,
