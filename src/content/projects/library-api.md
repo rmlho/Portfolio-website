@@ -102,11 +102,11 @@ curl -X POST http://localhost:8081/v1/auth/login \
 
 Send the returned token in the `Authorization: Bearer <token>` header to access protected routes. The Swagger documentation lists the endpoints, parameters, and request formats.
 
-![Interactive Swagger UI documentation for the Library API](/Portfolio-website/projects/library-api/SwaggerUI.png)
+![Interactive Swagger UI documentation for the Library API](/projects/library-api/SwaggerUI.png)
 
 Example request and response in Postman:
 
-![Creating a book and viewing the API response in Postman](/Portfolio-website/projects/library-api/Postman.png)
+![Creating a book and viewing the API response in Postman](/projects/library-api/Postman.png)
 
 ## Architecture
 

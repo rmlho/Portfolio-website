@@ -22,7 +22,7 @@ File Converter FaaS is a serverless API for converting documents and images. It 
 
 ## Architecture
 
-![File Converter FaaS architecture: direct upload to S3, SQS-triggered processing, Redis job state, and pre-signed downloads](/Portfolio-website/projects/file-converter-faas/architecture.png)
+![File Converter FaaS architecture: direct upload to S3, SQS-triggered processing, Redis job state, and pre-signed downloads](/projects/file-converter-faas/architecture.png)
 
 The diagram shows the request and upload function, S3 input storage, an S3-to-SQS event flow, and a processing function. Redis tracks each job as `PENDING`, `PROCESSING`, `COMPLETED`, or `FAILED`. Converted files are saved under the output prefix in S3.
 

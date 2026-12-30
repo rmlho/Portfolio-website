@@ -21,7 +21,7 @@ Personal Gruvbox configurations for a Hyprland desktop environment on Arch Linux
 
 ## Demo
 
-![Animated preview of the Gruvbox Hyprland desktop](/Portfolio-website/projects/dotfiles/demo.gif)
+![Animated preview of the Gruvbox Hyprland desktop](/projects/dotfiles/demo.gif)
 
 ## Installation
 

@@ -17,7 +17,7 @@ A command-line inventory system for registering and managing products, tracking 
 
 ## Demo
 
-![Demonstration of the C inventory control system](/Portfolio-website/projects/controle-estoque-c/demo.gif)
+![Demonstration of the C inventory control system](/projects/controle-estoque-c/demo.gif)
 
 ## Features
 
