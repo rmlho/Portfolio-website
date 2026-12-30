@@ -1,11 +1,647 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Arrow from "../components/Arrow.astro";
+import ContactForm from "../components/ContactForm.astro";
+import mugArt from "../assets/mug.txt?raw";
+import {
+  profile,
+  socialLinks,
+  skillGroups,
+} from "../data/site";
+import { latestPhotos } from "../data/photos";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+  <div class="home-layout">
+    <h1 class="hero-title font-pixel">
+      João Gabriel<br />Ramalho &lt;/&gt;
+    </h1>
+
+    <pre class="mug ascii-mug" aria-hidden="true">{mugArt}</pre>
+
+    <div class="bio">
+      {profile.bio.map((paragraph, index) => (
+        <p set:html={paragraph} />
+      ))}
+    </div>
+
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-heading">
+        <span>Skills &amp; Technologies</span>
+        <Arrow class="heading-arrow" />
+      </h2>
+
+      <div class="skill-grid">
+        {skillGroups.map((group) => (
+          <div class="skill-group">
+            <h3 class="skill-label">{group.title}</h3>
+            <div class="skill-card">
+              {group.icons.map((icon) => (
+                <span class="skill-icon" title={icon.name}>
+                  <img
+                    src={icon.src}
+                    alt={icon.name}
+                    width="20"
+                    height="20"
+                    loading="lazy"
+                    data-icon={icon.name.toLowerCase()}
+                  />
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="opensource" aria-labelledby="opensource-title">
+      <h2 id="opensource-title" class="section-heading">
+        <span>Open Source</span>
+        <Arrow class="heading-arrow" />
+      </h2>
+
+      <ul
+        id="opensource-list"
+        class="opensource-list"
+        data-github-user={profile.handle}
+        aria-live="polite"
+      >
+        <li class="opensource-state">Loading public projects...</li>
+      </ul>
+    </section>
+
+    <section class="side-contact" aria-label="Contact links">
+      <h2 class="side-heading">
+        <span>Contact</span>
+        <Arrow class="side-arrow" width="8.8" height="8.2" />
+      </h2>
+      <div class="side-links">
+        <a class="side-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+        {socialLinks.map((social) => (
+          <a href={social.href} target="_blank" rel="noreferrer">{social.label}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="photos" aria-label="Photos">
+      <h2 class="side-heading">
+        <a class="photos-heading-link" href="/photos">
+          <span>Photos</span>
+          <Arrow class="side-arrow" width="8.8" height="8.2" />
+        </a>
+      </h2>
+      <div class="photo-grid">
+        {latestPhotos.slice(0, 4).map((photo) => (
+          <a href={`/photos#photo-${photo.id}`} aria-label={photo.caption}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <div class="contact-slot">
+      <ContactForm />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-layout {
+    position: relative;
+    margin-top: 58px;
+  }
+
+  /* ---------- Hero title ---------- */
+
+  .hero-title {
+    margin: 0;
+    padding-left: 19px;
+    width: 480px;
+    box-sizing: border-box;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 38px;
+    color: var(--text);
+  }
+
+  .mug {
+    position: absolute;
+    top: 28.5px;
+    left: 527px;
+    width: 150px;
+    margin: 0;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 4px;
+    line-height: 5px;
+    color: var(--text-secondary);
+    -webkit-text-stroke: 0.032px currentColor;
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .bio {
+    margin-top: 18.5px;
+    padding-left: 21px;
+    width: 480px;
+    box-sizing: border-box;
+    font-size: 11px;
+    line-height: 15px;
+    color: var(--text-secondary);
+  }
+
+  .bio :global(p) {
+    margin: 0;
+  }
+
+  .bio :global(p + p) {
+    margin-top: 15px;
+  }
+
+  .bio :global(em) {
+    font-style: italic;
+  }
+
+  /* ---------- Section headings ---------- */
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9.4px;
+    margin: 0;
+    padding: 0 0 6px 21px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--text);
+  }
+
+  :global(.heading-arrow) {
+    flex: none;
+    color: #E69875;
+  }
+
+  /* ---------- Skills ---------- */
+
+  .skills {
+    margin-top: 45.5px;
+    width: 480px;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 34.5px;
+    row-gap: 19px;
+    padding: 14.5px 41px 0;
+  }
+
+  .skill-label {
+    margin: 0 0 4.5px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  .skill-card {
+    display: grid;
+    grid-template-columns: repeat(4, 20px);
+    column-gap: 17.5px;
+    row-gap: 14px;
+    align-content: start;
+    height: 113.5px;
+    box-sizing: border-box;
+    padding: 13px 24px 11.5px;
+    border-radius: 8px;
+    background-color: var(--bg-card);
+  }
+
+  .skill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+  }
+
+  .skill-icon img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  /* Optical alignment tweaks to match the Figma icon placement */
+  .skill-icon img[data-icon="dart"] { transform: translateX(0.5px); }
+  .skill-icon img[data-icon="python"] { transform: translateX(3px); }
+  .skill-icon img[data-icon="c"] { transform: translateX(1.5px); }
+  .skill-icon img[data-icon="spring boot"] { transform: translate(-0.5px, 2px); }
+  .skill-icon img[data-icon="quarkus"] { transform: translate(0.5px, 2.5px); }
+  .skill-icon img[data-icon="flutter"] { transform: translate(0.5px, 2px); }
+  .skill-icon img[data-icon="postgresql"] { transform: translateY(4.5px); }
+  .skill-icon img[data-icon="mysql"] { transform: translate(0.5px, 4px); }
+  .skill-icon img[data-icon="mongodb"] { transform: translate(0.5px, 2px); }
+  .skill-icon img[data-icon="redis"] { transform: translate(1.5px, 4px); }
+  .skill-icon img[data-icon="aws"] { transform: translateX(-0.5px); }
+  .skill-icon img[data-icon="docker"] { transform: translateX(-0.5px); }
+  .skill-icon img[data-icon="git"] { transform: translateX(0.5px); }
+  .skill-icon img[data-icon="shell"] { transform: translateX(0.8px) scaleX(1.06); }
+  .skill-icon img[data-icon="nginx"] { transform: translate(-0.5px, -2px) scale(1.06); }
+
+  /* ---------- Open source ---------- */
+
+  .opensource {
+    margin-top: 60px;
+    width: 480px;
+  }
+
+  .opensource .section-heading {
+    gap: 4.9px;
+    padding-bottom: 7.5px;
+  }
+
+  .opensource-list {
+    margin: 16.5px 0 0;
+    padding: 0 0 0 29px;
+    list-style: none;
+  }
+
+  :global(.opensource-item) {
+    height: 28px;
+    font-size: 12px;
+  }
+
+  :global(.opensource-state) {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  :global(.opensource-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    height: 28px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  :global(.chevron) {
+    flex: none;
+    color: var(--line);
+    transition: color 0.15s ease;
+  }
+
+  :global(.opensource-link:hover) {
+    color: var(--link);
+  }
+
+  :global(.opensource-link:hover .chevron) {
+    color: var(--link);
+  }
+
+  /* ---------- Sidebar blocks ---------- */
+
+  .side-contact,
+  .photos {
+    position: absolute;
+    left: 525px;
+    width: 150px;
+  }
+
+  .side-contact {
+    top: 177px;
+  }
+
+  .photos {
+    top: 298px;
+  }
+
+  .side-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0 0 0 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--text);
+  }
+
+  .photos-heading-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .photos-heading-link:hover {
+    color: var(--link);
+  }
+
+  :global(.photos-heading-link:hover .side-arrow) {
+    color: #E69875;
+  }
+
+  :global(.side-arrow) {
+    flex: none;
+    color: #E69875;
+  }
+
+  .side-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 9px;
+    padding-left: 2px;
+    font-size: 10px;
+    line-height: 15px;
+  }
+
+  .side-links a {
+    width: fit-content;
+    color: var(--link);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .side-links a.side-email {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 1px;
+  }
+
+  .side-links a:hover {
+    color: var(--accent-green);
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 57px);
+    column-gap: 11px;
+    row-gap: 11px;
+    margin: 6px 0 0 2px;
+  }
+
+  .photo-grid a {
+    display: block;
+    height: 29px;
+    background-color: var(--photo-bg);
+  }
+
+  .photo-grid a {
+    overflow: hidden;
+  }
+
+  .photo-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- Contact form wrapper ---------- */
+
+  .contact-slot {
+    width: 480px;
+    margin-top: 39.5px;
+  }
+
+  /* ---------- Mobile / narrow screens ---------- */
+
+  @media (max-width: 759px) {
+    .home-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 10px;
+      margin-top: 34px;
+    }
+
+    .hero-title {
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
+      padding-left: 0;
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .mug {
+      position: static;
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      justify-self: end;
+      width: auto;
+      max-width: 100px;
+      margin: 0;
+      padding-top: 6px;
+      font-size: 3.1px;
+      line-height: 3.9px;
+    }
+
+    .bio {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: auto;
+      margin-top: 14px;
+      padding-left: 0;
+    }
+
+    .skills,
+    .opensource,
+    .side-contact,
+    .photos,
+    .contact-slot {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+
+    .skills {
+      margin-top: 34px;
+    }
+
+    .skill-grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 14px;
+      padding: 14px 0 0;
+    }
+
+    .skill-card {
+      grid-template-columns: repeat(5, 20px);
+      height: auto;
+      min-height: 72px;
+      padding: 14px 20px;
+    }
+
+    .opensource {
+      margin-top: 34px;
+    }
+
+    .opensource-list {
+      padding-left: 2px;
+    }
+
+    .side-contact,
+    .photos {
+      position: static;
+      left: auto;
+      top: auto;
+      width: 100%;
+    }
+
+    .side-contact {
+      margin-top: 36px;
+    }
+
+    .photos {
+      margin-top: 36px;
+    }
+
+    .side-links {
+      font-size: 11px;
+      line-height: 16px;
+      gap: 5px;
+    }
+
+    .photo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 12px;
+      margin: 8px 0 0;
+    }
+
+    .photo-grid a {
+      height: 78px;
+    }
+
+    .contact-slot {
+      margin-top: 36px;
+    }
+  }
+</style>
+
+<script>
+  const projectList = document.querySelector<HTMLUListElement>("#opensource-list");
+  const contributionTypes = new Set([
+    "PushEvent",
+    "PullRequestEvent",
+    "PullRequestReviewEvent",
+    "PullRequestReviewCommentEvent",
+    "IssuesEvent",
+    "IssueCommentEvent",
+  ]);
+
+  const getRepositoryName = (event: unknown): string | undefined => {
+    if (typeof event !== "object" || event === null) return;
+    const eventData = event as { type?: unknown; repo?: unknown };
+    if (typeof eventData.type !== "string" || !contributionTypes.has(eventData.type)) {
+      return;
+    }
+    if (typeof eventData.repo !== "object" || eventData.repo === null) return;
+
+    const repository = eventData.repo as { name?: unknown };
+    if (
+      typeof repository.name !== "string" ||
+      !/^[^/\s]+\/[^/\s]+$/.test(repository.name)
+    ) {
+      return;
+    }
+
+    return repository.name;
+  };
+
+  const showStatus = (message: string) => {
+    if (!projectList) return;
+    const status = document.createElement("li");
+    status.className = "opensource-state";
+    status.textContent = message;
+    projectList.replaceChildren(status);
+  };
+
+  const loadProjects = async () => {
+    if (!projectList) return;
+    const username = projectList.dataset.githubUser;
+    if (!username) {
+      console.error("The GitHub username is missing from the Open Source list.");
+      showStatus("Projects could not be loaded right now.");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100`,
+        { headers: { Accept: "application/vnd.github+json" } },
+      );
+      if (!response.ok) {
+        throw new Error(`GitHub API returned ${response.status}.`);
+      }
+
+      const events: unknown = await response.json();
+      if (!Array.isArray(events)) {
+        throw new Error("GitHub API returned an unexpected response.");
+      }
+
+      const repositories = [
+        ...new Set(
+          events
+            .map(getRepositoryName)
+            .filter((name): name is string => Boolean(name)),
+        ),
+      ];
+
+      if (repositories.length === 0) {
+        showStatus("No public contributions yet.");
+        return;
+      }
+
+      projectList.replaceChildren();
+      for (const repository of repositories) {
+        const item = document.createElement("li");
+        item.className = "opensource-item";
+
+        const link = document.createElement("a");
+        link.className = "opensource-link";
+        link.href = `https://github.com/${repository}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chevron.classList.add("chevron");
+        chevron.setAttribute("width", "7");
+        chevron.setAttribute("height", "10");
+        chevron.setAttribute("viewBox", "0 0 7 10");
+        chevron.setAttribute("fill", "none");
+        chevron.setAttribute("aria-hidden", "true");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M1 1l4.5 4L1 9");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.4");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        chevron.append(path);
+
+        const label = document.createElement("span");
+        label.textContent = repository;
+        link.append(chevron, label);
+        item.append(link);
+        projectList.append(item);
+      }
+    } catch (error) {
+      console.error("Unable to load public GitHub contributions.", error);
+      showStatus("Projects could not be loaded right now.");
+    }
+  };
+
+  void loadProjects();
+</script>

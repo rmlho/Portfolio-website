@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { latestPhotos } from "../data/photos";
+---
+
+<BaseLayout title="Photos — rmlho">
+  <section class="photos-page" aria-labelledby="photos-title">
+    <h1 id="photos-title" class="font-pixel">Photos</h1>
+
+    {latestPhotos.length > 0 ? (
+      <div class="photo-gallery">
+        {latestPhotos.map((photo) => (
+          <figure id={`photo-${photo.id}`} class="photo-card">
+            <a href={photo.src} target="_blank" rel="noopener noreferrer">
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            </a>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">No photos yet.</p>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .photos-page {
+    margin-top: 40px;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+
+  .photo-card {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .photo-card a {
+    display: block;
+    overflow: hidden;
+    background-color: var(--photo-bg);
+  }
+
+  .photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+
+  .photo-card a:hover img {
+    transform: scale(1.03);
+  }
+
+  figcaption {
+    margin-top: 7px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .empty-state {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 759px) {
+    .photo-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+  }
+</style>

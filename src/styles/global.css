@@ -9,6 +9,8 @@
 /* Theme Dark */
 
 :root {
+  color-scheme: dark;
+
   --bg: #1e2326;
   --bg-card: #272e33;
   --bg-hover: #2e383c;
@@ -26,11 +28,25 @@
   --accent-red: #e67e80;
   --accent-blue: #7fbbb3;
   --accent-purple: #d699b6;
+
+  /* Semantic tokens used across the site */
+  --line: #2e383c;
+  --bracket: #e69875;
+  --link: #83c092;
+  --photo-bg: #414b50;
+  --input-bg: #2e383c;
+  --btn-bg: #b3b3b3;
+  --btn-bg-hover: #c4c4c4;
+  --btn-text: #000000;
+  --counter: #ffffff;
+  --footer-text: #ffffff;
 }
 
 /* Theme Light */
 
 [data-theme="light"] {
+  color-scheme: light;
+
   --bg: #fdf6e3;
   --bg-card: #f4f0d9;
   --bg-hover: #efebd4;
@@ -40,6 +56,17 @@
   --text: #5c6a72;
   --text-secondary: #829181;
   --text-muted: #939f91;
+
+  --line: #2e383c;
+  --bracket: #97644d;
+  --link: #52785b;
+  --photo-bg: #f4f0d9;
+  --input-bg: #efebd4;
+  --btn-bg: #434343;
+  --btn-bg-hover: #545454;
+  --btn-text: #ededed;
+  --counter: #000000;
+  --footer-text: #000000;
 }
 
 /* Apply the variables */
@@ -48,6 +75,19 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: "JetBrains Mono", monospace;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--accent-green);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-green);
+  outline-offset: 3px;
 }
 
 .font-pixel {
@@ -56,4 +96,21 @@ body {
 
 .ascii-mug {
   font-family: "DejaVu Sans Mono", monospace;
+}
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100vh - 54px);
+  max-width: 740px;
+  margin-inline: auto;
+  padding: 0 20px 18px;
+}
+
+@media (min-width: 760px) {
+  .site-shell {
+    max-width: 700px;
+    padding-inline: 0;
+  }
 }

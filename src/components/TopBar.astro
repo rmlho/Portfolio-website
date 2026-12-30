@@ -1,0 +1,284 @@
+---
+const isHomePage = Astro.url.pathname === "/";
+---
+
+<header
+  class="topbar text-[12px] leading-none"
+>
+  <div class="topbar-inner">
+    <a
+      href="/"
+      class:list={["brand", { "brand--active": isHomePage }]}
+      aria-label="rmlho — home"
+      aria-current={isHomePage ? "page" : undefined}
+      aria-keyshortcuts="H"
+      title="Home (H)"
+    >
+      <span class="text-[var(--bracket)]">[h]</span>
+      <span class="brand-name">rmlho</span>
+    </a>
+
+    <nav class="flex items-center" aria-label="Primary">
+      <div class="nav-links">
+        <a href="/projects" class="nav-link">
+          <span class="text-[var(--bracket)]">[p]</span>
+          <span class="nav-label">Projects</span>
+        </a>
+        <a href="/blog" class="nav-link">
+          <span class="text-[var(--bracket)]">[b]</span>
+          <span class="nav-label">Blog</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Switch to light theme"
+        aria-pressed="false"
+      >
+      <!-- Day: sun over a cloudy blue sky -->
+      <svg class="theme-toggle__day" viewBox="0 0 34 17.5" aria-hidden="true">
+        <defs>
+          <clipPath id="toggle-day-clip">
+            <rect width="34" height="17.5" rx="8.75"></rect>
+          </clipPath>
+          <linearGradient id="toggle-day-sky" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#73a6e6"></stop>
+            <stop offset="1" stop-color="#5e9ae3"></stop>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#toggle-day-clip)">
+          <rect width="34" height="17.5" fill="url(#toggle-day-sky)"></rect>
+          <g fill="#a5c7f0">
+            <circle cx="32.4" cy="9" r="4.5"></circle>
+            <circle cx="28.4" cy="11.6" r="4.2"></circle>
+            <circle cx="24.8" cy="13.2" r="4"></circle>
+            <circle cx="20.5" cy="14.6" r="3.8"></circle>
+            <circle cx="16.5" cy="15.2" r="3"></circle>
+          </g>
+          <g fill="#fbfdff">
+            <circle cx="33.1" cy="9.6" r="2.2"></circle>
+            <circle cx="31.4" cy="12.4" r="3"></circle>
+            <circle cx="29.2" cy="13.6" r="2.8"></circle>
+            <circle cx="26.8" cy="15.2" r="2.6"></circle>
+            <circle cx="23.8" cy="16.1" r="2.6"></circle>
+            <circle cx="20.7" cy="16.8" r="2.2"></circle>
+            <circle cx="15.6" cy="17.3" r="2.6"></circle>
+            <circle cx="15.2" cy="16.4" r="1.9"></circle>
+            <circle cx="12" cy="17.8" r="1.8"></circle>
+          </g>
+          <circle cx="8.75" cy="8.75" r="7.75" fill="#e9c948"></circle>
+        </g>
+      </svg>
+
+      <!-- Night: moon and stars over a dark sky -->
+      <svg class="theme-toggle__night" viewBox="0 0 34 17.5" aria-hidden="true">
+        <defs>
+          <clipPath id="toggle-night-clip">
+            <rect width="34" height="17.5" rx="8.75"></rect>
+          </clipPath>
+          <radialGradient
+            id="toggle-night-sky"
+            gradientUnits="userSpaceOnUse"
+            cx="25.8"
+            cy="8.6"
+            r="17"
+          >
+            <stop offset="0" stop-color="#3c3c47"></stop>
+            <stop offset="0.54" stop-color="#3c3c47"></stop>
+            <stop offset="0.75" stop-color="#33323e"></stop>
+            <stop offset="0.94" stop-color="#292834"></stop>
+            <stop offset="1" stop-color="#1e1d2a"></stop>
+          </radialGradient>
+        </defs>
+        <g clip-path="url(#toggle-night-clip)">
+          <rect width="34" height="17.5" fill="#1e1d2a"></rect>
+          <circle cx="25.8" cy="8.6" r="17" fill="url(#toggle-night-sky)"></circle>
+          <g fill="#9fa1ad">
+            <circle cx="4.4" cy="4.5" r="0.65"></circle>
+            <circle cx="10.1" cy="6.7" r="0.55"></circle>
+            <circle cx="12.2" cy="8.8" r="0.55"></circle>
+            <circle cx="14.5" cy="13.7" r="0.55"></circle>
+            <circle cx="7.3" cy="12.4" r="0.5"></circle>
+            <circle cx="11.4" cy="2.5" r="0.5"></circle>
+          </g>
+          <g fill="#6b6b78">
+            <circle cx="8.6" cy="4.3" r="0.4"></circle>
+            <circle cx="14.5" cy="7.9" r="0.45"></circle>
+            <circle cx="3.3" cy="8.2" r="0.4"></circle>
+            <circle cx="7.3" cy="8.2" r="0.4"></circle>
+            <circle cx="11.2" cy="12.1" r="0.4"></circle>
+            <circle cx="12.8" cy="12.1" r="0.45"></circle>
+          </g>
+          <circle cx="25.8" cy="8.6" r="7.5" fill="#c5c7cf"></circle>
+          <g fill="#a2a5b6">
+            <circle cx="24.9" cy="4.6" r="1.5"></circle>
+            <circle cx="22.4" cy="10.2" r="2.25"></circle>
+            <circle cx="28.4" cy="12" r="1.85"></circle>
+          </g>
+        </g>
+      </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 54px;
+    background-color: var(--bg);
+    transition: background-color 0.2s ease;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 40px);
+    max-width: 700px;
+    height: 100%;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 760px) {
+    .topbar-inner {
+      width: 100%;
+      padding-inline: 21px 31.5px;
+      box-sizing: border-box;
+    }
+  }
+
+  .brand,
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .brand {
+    gap: 7.5px;
+  }
+
+  .brand-name {
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .brand--active .brand-name {
+    color: var(--link);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16.5px;
+  }
+
+  .nav-label {
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .nav-link:hover .nav-label {
+    color: var(--link);
+  }
+
+  .theme-toggle {
+    position: relative;
+    top: -0.5px;
+    left: -0.5px;
+    display: block;
+    width: 34px;
+    height: 17.5px;
+    margin-left: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    cursor: pointer;
+    flex: none;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  #theme-toggle:hover,
+  #theme-toggle:active {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .theme-toggle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .theme-toggle .theme-toggle__night {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .theme-toggle .theme-toggle__day {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .theme-toggle .theme-toggle__night {
+    display: block;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+
+  const syncToggle = () => {
+    const isLight = root.dataset.theme === "light";
+    toggle?.setAttribute("aria-pressed", String(isLight));
+    toggle?.setAttribute(
+      "aria-label",
+      isLight ? "Switch to dark theme" : "Switch to light theme",
+    );
+  };
+
+  syncToggle();
+
+  const isEditableTarget = (target: EventTarget | null) =>
+    target instanceof HTMLElement &&
+    (target.isContentEditable || target.matches("input, textarea, select"));
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key.toLowerCase() !== "h" ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.metaKey ||
+      event.repeat ||
+      event.isComposing ||
+      isEditableTarget(event.target)
+    ) {
+      return;
+    }
+
+    window.location.assign("/");
+  });
+
+  toggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage unavailable — theme just won't persist */
+    }
+    syncToggle();
+  });
+</script>
