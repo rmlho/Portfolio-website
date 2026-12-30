@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../utils/site-url";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -35,7 +36,9 @@ const { Content } = await render(project);
       <Content />
     </div>
 
-    <a class="all-projects" href="/projects">← All Projects</a>
+    <a class="all-projects" href={withBase("/projects")}>
+      ← All Projects
+    </a>
   </article>
 </BaseLayout>
 

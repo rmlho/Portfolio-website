@@ -10,6 +10,7 @@ import {
   skillGroups,
 } from "../data/site";
 import { latestPhotos } from "../data/photos";
+import { withBase } from "../utils/site-url";
 ---
 
 <BaseLayout title="rmlho.dev">
@@ -40,7 +41,7 @@ import { latestPhotos } from "../data/photos";
               {group.icons.map((icon) => (
                 <span class="skill-icon" title={icon.name}>
                   <img
-                    src={icon.src}
+                    src={withBase(icon.src)}
                     alt={icon.name}
                     width="20"
                     height="20"
@@ -57,7 +58,7 @@ import { latestPhotos } from "../data/photos";
 
     <section class="opensource" aria-labelledby="opensource-title">
       <h2 id="opensource-title" class="section-heading">
-        <a class="opensource-heading-link" href="/contributions">
+        <a class="opensource-heading-link" href={withBase("/contributions")}>
           <span>Open Source</span>
           <Arrow class="heading-arrow" />
         </a>
@@ -81,15 +82,22 @@ import { latestPhotos } from "../data/photos";
 
     <section class="photos" aria-label="Photos">
       <h2 class="side-heading">
-        <a class="photos-heading-link" href="/photos">
+        <a class="photos-heading-link" href={withBase("/photos")}>
           <span>Photos</span>
           <Arrow class="side-arrow" width="8.8" height="8.2" />
         </a>
       </h2>
       <div class="photo-grid">
         {latestPhotos.slice(0, 4).map((photo) => (
-          <a href={`/photos#photo-${photo.id}`} aria-label={photo.caption}>
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          <a
+            href={withBase(`/photos#photo-${photo.id}`)}
+            aria-label={photo.caption}
+          >
+            <img
+              src={withBase(photo.src)}
+              alt={photo.alt}
+              loading="lazy"
+            />
           </a>
         ))}
       </div>

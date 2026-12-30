@@ -1,10 +1,12 @@
 ---
-const isHomePage = Astro.url.pathname === "/";
+import { withBase, withoutBase } from "../utils/site-url";
+
+const currentPath = withoutBase(Astro.url.pathname);
+const isHomePage = currentPath === "/";
 const isBlogPage =
-  Astro.url.pathname === "/blog" || Astro.url.pathname.startsWith("/blog/");
+  currentPath === "/blog" || currentPath.startsWith("/blog/");
 const isProjectsPage =
-  Astro.url.pathname === "/projects" ||
-  Astro.url.pathname.startsWith("/projects/");
+  currentPath === "/projects" || currentPath.startsWith("/projects/");
 ---
 
 <header
@@ -12,7 +14,7 @@ const isProjectsPage =
 >
   <div class="topbar-inner">
     <a
-      href="/"
+      href={withBase("/")}
       class:list={["brand", { "brand--active": isHomePage }]}
       aria-label="rmlho — home"
       aria-current={isHomePage ? "page" : undefined}
@@ -26,7 +28,7 @@ const isProjectsPage =
     <nav class="flex items-center" aria-label="Primary">
       <div class="nav-links">
         <a
-          href="/projects"
+          href={withBase("/projects")}
           class:list={["nav-link", { "nav-link--active": isProjectsPage }]}
           aria-current={isProjectsPage ? "page" : undefined}
           aria-keyshortcuts="P"
@@ -36,7 +38,7 @@ const isProjectsPage =
           <span class="nav-label">Projects</span>
         </a>
         <a
-          href="/blog"
+          href={withBase("/blog")}
           class:list={["nav-link", { "nav-link--active": isBlogPage }]}
           aria-current={isBlogPage ? "page" : undefined}
           aria-keyshortcuts="B"
@@ -258,6 +260,8 @@ const isProjectsPage =
 </style>
 
 <script>
+  import { withBase } from "../utils/site-url";
+
   const root = document.documentElement;
   const toggle = document.getElementById("theme-toggle");
 
@@ -291,8 +295,9 @@ const isProjectsPage =
       return;
     }
 
-    const destination =
-      key === "h" ? "/" : key === "b" ? "/blog" : "/projects";
+    const destination = withBase(
+      key === "h" ? "/" : key === "b" ? "/blog" : "/projects",
+    );
     window.location.assign(destination);
   });
 

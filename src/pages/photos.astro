@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { latestPhotos } from "../data/photos";
+import { withBase } from "../utils/site-url";
 ---
 
 <BaseLayout title="Photos — rmlho">
@@ -11,8 +12,16 @@ import { latestPhotos } from "../data/photos";
       <div class="photo-gallery">
         {latestPhotos.map((photo) => (
           <figure id={`photo-${photo.id}`} class="photo-card">
-            <a href={photo.src} target="_blank" rel="noopener noreferrer">
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <a
+              href={withBase(photo.src)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src={withBase(photo.src)}
+                alt={photo.alt}
+                loading="lazy"
+              />
             </a>
             <figcaption>{photo.caption}</figcaption>
           </figure>

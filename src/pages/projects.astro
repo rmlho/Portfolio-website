@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/site-url";
 
 const projects = await getCollection("projects");
 const previews = [...projects].sort((a, b) => {
@@ -28,7 +29,7 @@ const previews = [...projects].sort((a, b) => {
               {previews.map((project, index) => (
                 <a
                   class:list={["carousel-slide", { "is-active": index === 0 }]}
-                  href={`/projects/${project.id}`}
+                  href={withBase(`/projects/${project.id}`)}
                   draggable="false"
                   data-carousel-slide
                   data-title={project.data.title}
@@ -36,7 +37,7 @@ const previews = [...projects].sort((a, b) => {
                   aria-roledescription="slide"
                 >
                   <img
-                    src={project.data.image}
+                    src={withBase(project.data.image)}
                     alt={project.data.imageAlt}
                     loading="eager"
                     draggable="false"

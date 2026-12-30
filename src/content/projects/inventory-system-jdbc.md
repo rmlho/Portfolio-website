@@ -17,7 +17,7 @@ A Java application for managing product records in a PostgreSQL database. It use
 
 ## Demo
 
-![Demo of the Java inventory management application](/projects/inventory-system-jdbc/demo.gif)
+![Demo of the Java inventory management application](/Portfolio-website/projects/inventory-system-jdbc/demo.gif)
 
 ## Features
 
