@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "rmlho.dev" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen antialiased">
+    <div class="mx-auto flex min-h-screen max-w-3xl flex-col px-6 py-8">
+      <main class="flex-1">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
