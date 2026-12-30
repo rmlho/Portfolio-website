@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Arrow from "../components/Arrow.astro";
+import AsciiMug from "../components/AsciiMug.astro";
+import ContributionList from "../components/ContributionList.astro";
 import ContactForm from "../components/ContactForm.astro";
-import mugArt from "../assets/mug.txt?raw";
 import {
   profile,
   socialLinks,
@@ -17,7 +18,7 @@ import { latestPhotos } from "../data/photos";
       João Gabriel<br />Ramalho &lt;/&gt;
     </h1>
 
-    <pre class="mug ascii-mug" aria-hidden="true">{mugArt}</pre>
+    <AsciiMug />
 
     <div class="bio">
       {profile.bio.map((paragraph, index) => (
@@ -56,18 +57,13 @@ import { latestPhotos } from "../data/photos";
 
     <section class="opensource" aria-labelledby="opensource-title">
       <h2 id="opensource-title" class="section-heading">
-        <span>Open Source</span>
-        <Arrow class="heading-arrow" />
+        <a class="opensource-heading-link" href="/contributions">
+          <span>Open Source</span>
+          <Arrow class="heading-arrow" />
+        </a>
       </h2>
 
-      <ul
-        id="opensource-list"
-        class="opensource-list"
-        data-github-user={profile.handle}
-        aria-live="polite"
-      >
-        <li class="opensource-state">Loading public projects...</li>
-      </ul>
+      <ContributionList limit={3} />
     </section>
 
     <section class="side-contact" aria-label="Contact links">
@@ -123,23 +119,6 @@ import { latestPhotos } from "../data/photos";
     font-weight: 400;
     line-height: 38px;
     color: var(--text);
-  }
-
-  .mug {
-    position: absolute;
-    top: 28.5px;
-    left: 527px;
-    width: 150px;
-    margin: 0;
-    font-family: "DejaVu Sans Mono", monospace;
-    font-size: 4px;
-    line-height: 5px;
-    color: var(--text-secondary);
-    -webkit-text-stroke: 0.032px currentColor;
-    white-space: pre;
-    overflow: hidden;
-    pointer-events: none;
-    user-select: none;
   }
 
   .bio {
@@ -264,44 +243,21 @@ import { latestPhotos } from "../data/photos";
     padding-bottom: 7.5px;
   }
 
-  .opensource-list {
-    margin: 16.5px 0 0;
-    padding: 0 0 0 29px;
-    list-style: none;
-  }
-
-  :global(.opensource-item) {
-    height: 28px;
-    font-size: 12px;
-  }
-
-  :global(.opensource-state) {
-    color: var(--text-muted);
-    font-size: 12px;
-  }
-
-  :global(.opensource-link) {
+  .opensource-heading-link {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-    height: 28px;
-    color: var(--text-secondary);
+    gap: 9.4px;
+    color: inherit;
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
-  :global(.chevron) {
-    flex: none;
-    color: var(--line);
-    transition: color 0.15s ease;
-  }
-
-  :global(.opensource-link:hover) {
+  .opensource-heading-link:hover {
     color: var(--link);
   }
 
-  :global(.opensource-link:hover .chevron) {
-    color: var(--link);
+  :global(.opensource-heading-link:hover .heading-arrow) {
+    color: #E69875;
   }
 
   /* ---------- Sidebar blocks ---------- */
@@ -435,20 +391,6 @@ import { latestPhotos } from "../data/photos";
       line-height: 34px;
     }
 
-    .mug {
-      position: static;
-      grid-column: 2;
-      grid-row: 1;
-      align-self: start;
-      justify-self: end;
-      width: auto;
-      max-width: 100px;
-      margin: 0;
-      padding-top: 6px;
-      font-size: 3.1px;
-      line-height: 3.9px;
-    }
-
     .bio {
       grid-column: 1 / -1;
       grid-row: 2;
@@ -531,117 +473,4 @@ import { latestPhotos } from "../data/photos";
 </style>
 
 <script>
-  const projectList = document.querySelector<HTMLUListElement>("#opensource-list");
-  const contributionTypes = new Set([
-    "PushEvent",
-    "PullRequestEvent",
-    "PullRequestReviewEvent",
-    "PullRequestReviewCommentEvent",
-    "IssuesEvent",
-    "IssueCommentEvent",
-  ]);
-
-  const getRepositoryName = (event: unknown): string | undefined => {
-    if (typeof event !== "object" || event === null) return;
-    const eventData = event as { type?: unknown; repo?: unknown };
-    if (typeof eventData.type !== "string" || !contributionTypes.has(eventData.type)) {
-      return;
-    }
-    if (typeof eventData.repo !== "object" || eventData.repo === null) return;
-
-    const repository = eventData.repo as { name?: unknown };
-    if (
-      typeof repository.name !== "string" ||
-      !/^[^/\s]+\/[^/\s]+$/.test(repository.name)
-    ) {
-      return;
-    }
-
-    return repository.name;
-  };
-
-  const showStatus = (message: string) => {
-    if (!projectList) return;
-    const status = document.createElement("li");
-    status.className = "opensource-state";
-    status.textContent = message;
-    projectList.replaceChildren(status);
-  };
-
-  const loadProjects = async () => {
-    if (!projectList) return;
-    const username = projectList.dataset.githubUser;
-    if (!username) {
-      console.error("The GitHub username is missing from the Open Source list.");
-      showStatus("Projects could not be loaded right now.");
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        `https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100`,
-        { headers: { Accept: "application/vnd.github+json" } },
-      );
-      if (!response.ok) {
-        throw new Error(`GitHub API returned ${response.status}.`);
-      }
-
-      const events: unknown = await response.json();
-      if (!Array.isArray(events)) {
-        throw new Error("GitHub API returned an unexpected response.");
-      }
-
-      const repositories = [
-        ...new Set(
-          events
-            .map(getRepositoryName)
-            .filter((name): name is string => Boolean(name)),
-        ),
-      ];
-
-      if (repositories.length === 0) {
-        showStatus("No public contributions yet.");
-        return;
-      }
-
-      projectList.replaceChildren();
-      for (const repository of repositories) {
-        const item = document.createElement("li");
-        item.className = "opensource-item";
-
-        const link = document.createElement("a");
-        link.className = "opensource-link";
-        link.href = `https://github.com/${repository}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        chevron.classList.add("chevron");
-        chevron.setAttribute("width", "7");
-        chevron.setAttribute("height", "10");
-        chevron.setAttribute("viewBox", "0 0 7 10");
-        chevron.setAttribute("fill", "none");
-        chevron.setAttribute("aria-hidden", "true");
-
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", "M1 1l4.5 4L1 9");
-        path.setAttribute("stroke", "currentColor");
-        path.setAttribute("stroke-width", "1.4");
-        path.setAttribute("stroke-linecap", "round");
-        path.setAttribute("stroke-linejoin", "round");
-        chevron.append(path);
-
-        const label = document.createElement("span");
-        label.textContent = repository;
-        link.append(chevron, label);
-        item.append(link);
-        projectList.append(item);
-      }
-    } catch (error) {
-      console.error("Unable to load public GitHub contributions.", error);
-      showStatus("Projects could not be loaded right now.");
-    }
-  };
-
-  void loadProjects();
 </script>

@@ -1,0 +1,183 @@
+---
+import { profile } from "../data/site";
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+---
+
+<ul
+  class="opensource-list"
+  data-github-user={profile.handle}
+  data-limit={limit ?? "all"}
+  aria-live="polite"
+>
+  <li class="opensource-state">Loading public projects...</li>
+</ul>
+
+<style>
+  .opensource-list {
+    margin: 16.5px 0 0;
+    padding: 0 0 0 29px;
+    list-style: none;
+  }
+
+  :global(.opensource-item) {
+    height: 28px;
+    font-size: 12px;
+  }
+
+  :global(.opensource-state) {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  :global(.opensource-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    height: 28px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  :global(.chevron) {
+    flex: none;
+    color: var(--line);
+    transition: color 0.15s ease;
+  }
+
+  :global(.opensource-link:hover) {
+    color: var(--link);
+  }
+
+  :global(.opensource-link:hover .chevron) {
+    color: var(--link);
+  }
+</style>
+
+<script>
+  const projectLists =
+    document.querySelectorAll<HTMLUListElement>(".opensource-list");
+  const contributionTypes = new Set([
+    "PushEvent",
+    "PullRequestEvent",
+    "PullRequestReviewEvent",
+    "PullRequestReviewCommentEvent",
+    "IssuesEvent",
+    "IssueCommentEvent",
+  ]);
+
+  const getRepositoryName = (event: unknown): string | undefined => {
+    if (typeof event !== "object" || event === null) return;
+    const eventData = event as { type?: unknown; repo?: unknown };
+    if (typeof eventData.type !== "string" || !contributionTypes.has(eventData.type)) {
+      return;
+    }
+    if (typeof eventData.repo !== "object" || eventData.repo === null) return;
+
+    const repository = eventData.repo as { name?: unknown };
+    if (
+      typeof repository.name !== "string" ||
+      !/^[^/\s]+\/[^/\s]+$/.test(repository.name)
+    ) {
+      return;
+    }
+
+    return repository.name;
+  };
+
+  const showStatus = (list: HTMLUListElement, message: string) => {
+    const status = document.createElement("li");
+    status.className = "opensource-state";
+    status.textContent = message;
+    list.replaceChildren(status);
+  };
+
+  const loadProjects = async (list: HTMLUListElement) => {
+    const username = list.dataset.githubUser;
+    if (!username) {
+      console.error("The GitHub username is missing from the Open Source list.");
+      showStatus(list, "Projects could not be loaded right now.");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100`,
+        { headers: { Accept: "application/vnd.github+json" } },
+      );
+      if (!response.ok) {
+        throw new Error(`GitHub API returned ${response.status}.`);
+      }
+
+      const events: unknown = await response.json();
+      if (!Array.isArray(events)) {
+        throw new Error("GitHub API returned an unexpected response.");
+      }
+
+      const repositories = [
+        ...new Set(
+          events
+            .map(getRepositoryName)
+            .filter((name): name is string => Boolean(name)),
+        ),
+      ];
+
+      if (repositories.length === 0) {
+        showStatus(list, "No public contributions yet.");
+        return;
+      }
+
+      const limit = Number(list.dataset.limit);
+      const visibleRepositories =
+        Number.isInteger(limit) && limit > 0
+          ? repositories.slice(0, limit)
+          : repositories;
+
+      list.replaceChildren();
+      for (const repository of visibleRepositories) {
+        const item = document.createElement("li");
+        item.className = "opensource-item";
+
+        const link = document.createElement("a");
+        link.className = "opensource-link";
+        link.href = `https://github.com/${repository}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chevron.classList.add("chevron");
+        chevron.setAttribute("width", "7");
+        chevron.setAttribute("height", "10");
+        chevron.setAttribute("viewBox", "0 0 7 10");
+        chevron.setAttribute("fill", "none");
+        chevron.setAttribute("aria-hidden", "true");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M1 1l4.5 4L1 9");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", "1.4");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        chevron.append(path);
+
+        const label = document.createElement("span");
+        label.textContent = repository;
+        link.append(chevron, label);
+        item.append(link);
+        list.append(item);
+      }
+    } catch (error) {
+      console.error("Unable to load public GitHub contributions.", error);
+      showStatus(list, "Projects could not be loaded right now.");
+    }
+  };
+
+  for (const list of projectLists) {
+    void loadProjects(list);
+  }
+</script>
