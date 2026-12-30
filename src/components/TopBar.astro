@@ -1,5 +1,7 @@
 ---
 const isHomePage = Astro.url.pathname === "/";
+const isBlogPage =
+  Astro.url.pathname === "/blog" || Astro.url.pathname.startsWith("/blog/");
 ---
 
 <header
@@ -24,7 +26,13 @@ const isHomePage = Astro.url.pathname === "/";
           <span class="text-[var(--bracket)]">[p]</span>
           <span class="nav-label">Projects</span>
         </a>
-        <a href="/blog" class="nav-link">
+        <a
+          href="/blog"
+          class:list={["nav-link", { "nav-link--active": isBlogPage }]}
+          aria-current={isBlogPage ? "page" : undefined}
+          aria-keyshortcuts="B"
+          title="Blog (B)"
+        >
           <span class="text-[var(--bracket)]">[b]</span>
           <span class="nav-label">Blog</span>
         </a>
@@ -191,6 +199,10 @@ const isHomePage = Astro.url.pathname === "/";
     color: var(--link);
   }
 
+  .nav-link--active .nav-label {
+    color: var(--link);
+  }
+
   .theme-toggle {
     position: relative;
     top: -0.5px;
@@ -256,8 +268,10 @@ const isHomePage = Astro.url.pathname === "/";
     (target.isContentEditable || target.matches("input, textarea, select"));
 
   document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+
     if (
-      event.key.toLowerCase() !== "h" ||
+      (key !== "h" && key !== "b") ||
       event.ctrlKey ||
       event.altKey ||
       event.metaKey ||
@@ -268,7 +282,7 @@ const isHomePage = Astro.url.pathname === "/";
       return;
     }
 
-    window.location.assign("/");
+    window.location.assign(key === "h" ? "/" : "/blog");
   });
 
   toggle?.addEventListener("click", () => {
