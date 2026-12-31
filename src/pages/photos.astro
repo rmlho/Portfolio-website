@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { latestPhotos } from "../data/photos";
 import { withBase } from "../utils/site-url";
+
+const formatDate = (date: string) => date;
 ---
 
 <BaseLayout title="Photos — rmlho">
@@ -23,7 +25,12 @@ import { withBase } from "../utils/site-url";
                 loading="lazy"
               />
             </a>
-            <figcaption>{photo.caption}</figcaption>
+            <figcaption>
+              <span class="photo-caption">{photo.caption}</span>
+              <time datetime={photo.date} class="font-pixel">
+                {formatDate(photo.date)}
+              </time>
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -80,6 +87,16 @@ import { withBase } from "../utils/site-url";
     color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.5;
+  }
+
+  .photo-caption {
+    display: block;
+  }
+
+  figcaption time {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
   }
 
   .empty-state {
